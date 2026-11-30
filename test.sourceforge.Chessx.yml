@@ -18,20 +18,16 @@ modules:
     buildsystem: simple
     subdir: src
     build-commands:
-      # Move pre-downloaded NNUE nets into src/ so make doesn't try to curl them offline
       - cp ../*.nnue .
       - make -j${FLATPAK_BUILDER_N_JOBS} build ARCH=x86-64-modern
       - install -Dm755 stockfish /app/bin/stockfish
     sources:
       - type: git
         url: https://github.com/official-stockfish/Stockfish.git
-        tag: sf_17
+        tag: sf_19
       - type: file
-        url: https://tests.stockfishchess.org/api/nn/nn-1111cefa1111.nnue
-        sha256: 1111cefa11111b4081441122e9d84323502262598d78e0619929c576e056c24c
-      - type: file
-        url: https://tests.stockfishchess.org/api/nn/nn-37f18f62d772.nnue
-        sha256: 37f18f62d772112a87898c074a57d3b6679d247f161b47144943568a04542038
+        url: https://tests.stockfishchess.org/api/nn/nn-1a298aa575a0.nnue
+        sha256: 1a298aa575a085434d29027978dc36867fe9c5bcea9376654b7a8eba1e52dfc2
 
 
   - name: chessx
