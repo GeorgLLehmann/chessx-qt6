@@ -1,0 +1,52 @@
+app-id: test.sourceforge.Chessx
+runtime: org.kde.Platform
+runtime-version: '6.10'
+sdk: org.kde.Sdk
+command: chessx
+
+finish-args:
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  - --device=dri
+  - --socket=pulseaudio
+  - --share=network
+  - --env=QT_QPA_PLATFORM=wayland;xcb
+
+modules:
+  - name: stockfish
+    buildsystem: simple
+    subdir: src
+    build-commands:
+      # Move pre-downloaded NNUE nets into src/ so make doesn't try to curl them offline
+      - cp ../*.nnue .
+      - make -j${FLATPAK_BUILDER_N_JOBS} build ARCH=x86-64-modern
+      - install -Dm755 stockfish /app/bin/stockfish
+    sources:
+      - type: git
+        url: https://github.com/official-stockfish/Stockfish.git
+        tag: sf_17
+      - type: file
+        url: https://tests.stockfishchess.org/api/nn/nn-1111cefa1111.nnue
+        sha256: 1111cefa11111b4081441122e9d84323502262598d78e0619929c576e056c24c
+      - type: file
+        url: https://tests.stockfishchess.org/api/nn/nn-37f18f62d772.nnue
+        sha256: 37f18f62d772112a87898c074a57d3b6679d247f161b47144943568a04542038
+
+
+  - name: chessx
+    buildsystem: qmake
+    config-opts:
+      - PREFIX=/app
+    build-commands:
+      - lrelease chessx.pro
+      - make -j${FLATPAK_BUILDER_N_JOBS}
+      - install -Dm755 release/chessx /app/bin/chessx
+      - install -Dm644 data/images/chessx.png /app/share/icons/hicolor/128x128/apps/test.sourceforge.Chessx.png
+      - install -Dm644 unix/chessx.desktop /app/share/applications/test.sourceforge.Chessx.desktop
+    post-install:
+      - desktop-file-edit --set-icon=test.sourceforge.Chessx /app/share/applications/test.sourceforge.Chessx.desktop
+    sources:
+      - type: archive
+        url: https://downloads.sourceforge.net/project/chessx/chessx/1.6.10/chessx-1.6.10.tgz
+        sha256: 7ed9efba8a8e56b72af4601d867d8285906c76e34fa67383f6d28404c4e17dea
