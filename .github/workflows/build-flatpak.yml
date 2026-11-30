@@ -1,0 +1,31 @@
+name: Build ChessX Qt6 Flatpak
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build x86_64 Flatpak
+    runs-on: ubuntu-26.04
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:kde-6.10
+      options: --privileged
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Flatpak bundle
+        uses: flatpak/flatpak-github-actions/flatpak-builder@v6
+        with:
+          bundle: chessx-qt6.flatpak
+          manifest-path: net.sourceforge.Chessx.yml
+          cache-key: flatpak-chessx-${{ hashFiles('net.sourceforge.Chessx.yml') }}
+
+      - name: Upload Flatpak bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: chessx-qt6-flatpak
+          path: chessx-qt6.flatpak
