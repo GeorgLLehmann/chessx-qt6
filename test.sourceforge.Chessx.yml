@@ -45,4 +45,4 @@ modules:
     sources:
       - type: archive
         url: https://downloads.sourceforge.net/project/chessx/chessx/1.6.10/chessx-1.6.10.tgz
-        sha256: 7ed9efba8a8e56b72af4601d867d8285906c76e34fa67383f6d28404c4e17dea
+        sha256: 77c6ef3f89d8c3ea137a5f4bb0dcd83b261046facbde06eaee223437ad1c732f
